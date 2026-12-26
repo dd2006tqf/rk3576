@@ -1,0 +1,8 @@
+{
+  "model": "B-RS-L30", "verified": false,
+  "baud": null, "parity": null, "data_bits": null, "stop_bits": null,
+  "slave_id": null, "read_fc": null, "address_zero_based": null,
+  "count": null, "encoding": null, "word_order": null,
+  "scale_lx": null, "offset_lx": null, "invalid_codes": null,
+  "range_lx": null, "source_revision": null, "sample_log": null
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+    echo '请从图形用户会话启动工业视觉工位' >&2
+    exit 1
+fi
+set --
+[ -z "${DISPLAY:-}" ] || set -- "$@" DISPLAY
+[ -z "${XAUTHORITY:-}" ] || set -- "$@" XAUTHORITY
+[ -z "${WAYLAND_DISPLAY:-}" ] || set -- "$@" WAYLAND_DISPLAY
+[ -z "${QT_QPA_PLATFORM:-}" ] || set -- "$@" QT_QPA_PLATFORM
+systemctl --user import-environment "$@"
+exec systemctl --user start iv-station.service

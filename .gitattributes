@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+# Exact bytes are checked by bench/prepare.py.
+bench/models/**/rules.json -text
+bench/models/**/rules.sha256 -text

@@ -1,0 +1,17 @@
+[Unit]
+Description=IndustrialVision local inspection
+PartOf=graphical-session.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/IndustrialVision/current
+ExecStart=%h/IndustrialVision/current/bin/iv_station --config config/station.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0027
+
+[Install]
+WantedBy=graphical-session.target

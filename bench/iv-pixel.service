@@ -1,0 +1,38 @@
+[Unit]
+Description=IndustrialVision pixel inspection bench (OK3576-C)
+Conflicts=iv-capture-ui.service
+Wants=weston.service
+After=local-fs.target weston.service sysv-compat.service iv-capture-ui.service
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=forlinx
+Group=forlinx
+SupplementaryGroups=video dialout
+WorkingDirectory=/home/forlinx/IndustrialVision/pixel-1
+RuntimeDirectory=iv-pixel
+RuntimeDirectoryMode=0700
+OpenFile=/run/wayland-0:weston
+Environment=WAYLAND_SOCKET=3
+Environment=XDG_RUNTIME_DIR=/run/iv-pixel
+Environment=QT_QPA_PLATFORM=wayland
+Environment=QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+Environment=QT_FONT_DPI=96
+Environment=LANG=zh_CN.utf8
+Environment=TZ=Asia/Shanghai
+Environment=OPENCV_FOR_THREADS_NUM=2
+# Never reconfigure an interface already in use. CanTransport checks its actual bitrate and mode.
+ExecStartPre=+/bin/sh -ec 'if grep -q "^0x.*[02468ace]$" /sys/class/net/can0/flags; then /usr/sbin/ip link set dev can0 type can bitrate 250000 fd off; /usr/sbin/ip link set dev can0 up; fi'
+ExecStart=/home/forlinx/IndustrialVision/pixel-1/bin/iv_station -qwindowgeometry 1024x600+0+0 --config config/station.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

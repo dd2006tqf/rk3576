@@ -1,0 +1,34 @@
+[Unit]
+Description=IndustrialVision camera workstation (OK3576-C)
+Wants=weston.service
+After=local-fs.target weston.service sysv-compat.service
+StartLimitIntervalSec=120
+StartLimitBurst=10
+
+[Service]
+Type=exec
+User=forlinx
+Group=forlinx
+SupplementaryGroups=video
+WorkingDirectory=/home/forlinx/IndustrialVision/capture
+RuntimeDirectory=iv-capture-ui
+RuntimeDirectoryMode=0700
+OpenFile=/run/wayland-0:weston
+Environment=WAYLAND_SOCKET=3
+Environment=XDG_RUNTIME_DIR=/run/iv-capture-ui
+Environment=QT_QPA_PLATFORM=wayland
+Environment=QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+Environment=QT_FONT_DPI=96
+Environment=LANG=zh_CN.utf8
+Environment=TZ=Asia/Shanghai
+ExecStart=/home/forlinx/IndustrialVision/capture/bin/iv_station -qwindowgeometry 1024x600+0+0 --config config/station.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

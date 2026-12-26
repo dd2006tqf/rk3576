@@ -1,0 +1,6 @@
+#pragma once
+namespace iv {
+inline constexpr const char* schemaV1 = R"SQL(@SCHEMA_V1@)SQL";
+inline constexpr const char* schemaV2 = R"SQL(@SCHEMA_V2@)SQL";
+inline constexpr const char* schemaV3 = R"SQL(@SCHEMA_V3@)SQL";
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=IndustrialVision isolated recording playback
+PartOf=graphical-session.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+WorkingDirectory=%h/IndustrialVision/current
+ExecStart=%h/IndustrialVision/current/bin/iv_station --config config/station.json --replay %h/IndustrialVision/playback/frames --replay-root %h/IndustrialVision/playback/runtime
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+WatchdogSec=10s
+Restart=on-failure
+RestartSec=5s
+UMask=0077

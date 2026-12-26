@@ -1,0 +1,136 @@
+{
+  "station_id": "OK3576-C-01",
+  "recipe_id": "R01",
+  "version": "CAMERA-PILOT-20261224",
+  "mode": "capture",
+  "profile": "vision",
+  "camera": {
+    "device": "/dev/v4l/by-id/usb-Suyin_HD_Camera_200910120001-video-index0",
+    "identity": "",
+    "width": 1280,
+    "height": 720,
+    "format": "MJPG",
+    "warmup_frames": 20,
+    "controls": {
+      "contrast": 31,
+      "backlight_compensation": 0,
+      "brightness": 0,
+      "exposure_auto": 3
+    }
+  },
+  "roi_xywh": [
+    340,
+    370,
+    196,
+    196
+  ],
+  "rules_dir": "models/station/rules-v001",
+  "storage": {
+    "root": "data/runtime",
+    "min_free_mib": 1024,
+    "ok_retention_days": 30
+  },
+  "calibration_file": null,
+  "calibration_sha256": null,
+  "background_file": null,
+  "background_sha256": null,
+  "gate": {
+    "quality": {
+      "frame_mean_range": null,
+      "foreground_delta": null,
+      "empty_ratio_max": null,
+      "present_ratio_min": null,
+      "motion_delta": null,
+      "motion_ratio_max": null,
+      "center_shift_max_px": null,
+      "laplacian_variance_min": null,
+      "saturation_ratio_max": null,
+      "dark_ratio_max": null,
+      "clipped_area_max_px2": null
+    },
+    "clear_frames": 5,
+    "stable_frames": 3,
+    "quality_timeout_ms": 2000,
+    "max_gap_ms": 250,
+    "camera_timeout_ms": 1500,
+    "inference_timeout_ms": 3000
+  },
+  "alignment": {
+    "contour_model": "hexagon-v2",
+    "canvas_px": 512,
+    "across_flats_px": 340,
+    "segmentation": {
+      "method": "fixed",
+      "polarity": "bright",
+      "threshold": 165
+    },
+    "reference": {
+      "d0_px": null,
+      "outer_area_px2": null,
+      "hole_diameter_range_px": null,
+      "center_offset_max_px": null,
+      "hole_offset_max_px": null,
+      "edge_residual_max_px": null,
+      "direction_coherence_min": null
+    }
+  },
+  "rules": {
+    "sixfold": true,
+    "scratch_kernel_px": 7,
+    "dent_kernel_px": 21,
+    "scratch_span_min_px": 8,
+    "aspect_ratio": 4,
+    "dent_area_min_px2": 12,
+    "edge_guard_px": 2,
+    "min_run": 3
+  },
+  "model_dir": "models/station/v001",
+  "backend": "ort",
+  "cpu_fallback": null,
+  "bank": {
+    "features": "features.onnx",
+    "input_px": 256,
+    "edge_band_px": 8,
+    "min_fit": 1,
+    "min_val": 2,
+    "method": "MAD",
+    "keep_percent": 100,
+    "seed": 3576
+  },
+  "io": {
+    "interface": "can0",
+    "node": 1,
+    "bitrate": 250000,
+    "poll_ms": 20,
+    "stale_ms": 300,
+    "timeout_ms": 15,
+    "in_place_high": true,
+    "button_high": true,
+    "green_verified": false,
+    "physical_verified_ms": null,
+    "hardware": {
+      "board_serial": null,
+      "module_id": null,
+      "firmware": null,
+      "wiring_revision": null
+    },
+    "green_permit_file": null,
+    "green_permit_sha256": null,
+    "package_green_evidence": false
+  },
+  "light": {
+    "port": "/dev/ttyS5",
+    "protocol_file": null,
+    "protocol_sha256": null,
+    "poll_ms": 500,
+    "stale_ms": 2000,
+    "timeout_ms": 250,
+    "limits_lx": null
+  },
+  "tcp": {
+    "enabled": false,
+    "bind": "127.0.0.1",
+    "port": 1502,
+    "unit": 1
+  }
+}
