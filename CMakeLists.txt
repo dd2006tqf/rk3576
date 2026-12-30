@@ -235,3 +235,34 @@ if(IV_BUILD_STATION)
 endif()
 
 install(DIRECTORY config db DESTINATION . FILES_MATCHING PATTERN "*.json" PATTERN "*.sql")
+
+# 离线单元测试 / golden replay（仅本机 host 构建启用）
+include(CTest)
+if(BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
+    add_executable(iv_test_cycle tests/test_cycle.cpp)
+    target_link_libraries(iv_test_cycle PRIVATE iv_core)
+    add_test(NAME cycle_and_signature COMMAND iv_test_cycle)
+
+    if(TARGET SQLite::SQLite3)
+        add_executable(iv_test_storage_schema tests/test_storage_schema.cpp)
+        target_include_directories(iv_test_storage_schema PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+        target_link_libraries(iv_test_storage_schema PRIVATE SQLite::SQLite3)
+        add_test(NAME storage_schema_triggers COMMAND iv_test_storage_schema)
+    endif()
+
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME evaluation_scripts
+            COMMAND ${Python3_EXECUTABLE} -m unittest discover -s tests -v
+            WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/evaluation")
+    endif()
+
+    if(IV_ENABLE_PIXEL_BENCH AND TARGET iv_eval)
+        add_test(NAME golden_desk_replay
+            COMMAND ${CMAKE_COMMAND}
+                "-DIV_EVAL=$<TARGET_FILE:iv_eval>"
+                "-DIV_WORKDIR=${CMAKE_SOURCE_DIR}/evaluation"
+                "-DIV_OUT=${CMAKE_CURRENT_BINARY_DIR}/test-output/golden-desk"
+                -P "${CMAKE_SOURCE_DIR}/tests/golden_replay.cmake")
+    endif()
+endif()

@@ -511,3 +511,22 @@ Read-Station.exe --host 192.168.1.202 --port 1502 --unit 1 --once
 - 合成夹具自检报告：[evaluation/reports/fixture-smoke.md](evaluation/reports/fixture-smoke.md)（用规则包模板合成，仅验证流程，不代表真实精度）
 - 脚本单测：`cd evaluation && python3 -m unittest discover -s tests -v`
 - 构建提示：Ubuntu 22.04 自带 nlohmann/json 3.10.5 会在 `vision.cpp:315` 报 `std::optional<Json>` 二义；本机在 `~/.local/include/nlohmann/json.hpp` 放了 3.11.3，配置时加 `-DIV_JSON_INCLUDE_DIR=$HOME/.local/include`。
+
+## ✅ 自动化测试与 CI
+
+host 构建默认启用 CTest（交叉编译时不注册测试）。在项目根目录执行：
+
+```bash
+ctest --test-dir build/host --output-on-failure
+```
+
+当前共 4 项测试：
+
+| 测试名 | 覆盖内容 |
+| --- | --- |
+| `cycle_and_signature` | `PartSignature::matches` 的 360° 环绕与 8° / 6 px / 8 px 边界；`Cycle` 的清台计数、重复时间戳忽略、帧间隔超限重置、稳定帧计数与锁帧、规格不一致超时转 REVIEW、周期号递增 |
+| `storage_schema_triggers` | SQLite 终判冻结触发器（判定字段不可改）、复核只允许追加（不可改/删）、未终判检测单不可复核 |
+| `evaluation_scripts` | `evaluation/tests` 的 Python 单测（manifest 校验与报告内容） |
+| `golden_desk_replay` | 用 `evaluation/selftest/manifest.json` 回放 `desk.png` 空台图，校验结果必须为 `REVIEW` / `empty` 且运行完整结束 |
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) 在 push 到 `main` 和 PR 时，于 `ubuntu-24.04` 上安装依赖、放置 nlohmann/json 3.11.3 单头，执行 `cmake --preset host` 配置、完整构建并运行 CTest。
