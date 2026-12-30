@@ -1,0 +1,5 @@
+sample_id,part_id,piece_id,spec,label,note
+SYN-OK,FIX-SYN-OK,FIX-SYN-OK,small,OK,合成夹具：模板重建良品
+SYN-SCRATCH,FIX-SYN-SCRATCH,FIX-SYN-SCRATCH,small,scratch,合成夹具：端面划痕线
+SYN-DENT,FIX-SYN-DENT,FIX-SYN-DENT,small,dent,合成夹具：端面凹坑
+SYN-CHIP,FIX-SYN-CHIP,FIX-SYN-CHIP,small,chip,合成夹具：外沿缺口

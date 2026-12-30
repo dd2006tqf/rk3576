@@ -1,0 +1,22 @@
+[
+  {
+    "part_id": "FIX-SYN-OK",
+    "sample_id": "SYN-OK",
+    "image": "images/SYN-OK.png"
+  },
+  {
+    "part_id": "FIX-SYN-SCRATCH",
+    "sample_id": "SYN-SCRATCH",
+    "image": "images/SYN-SCRATCH.png"
+  },
+  {
+    "part_id": "FIX-SYN-DENT",
+    "sample_id": "SYN-DENT",
+    "image": "images/SYN-DENT.png"
+  },
+  {
+    "part_id": "FIX-SYN-CHIP",
+    "sample_id": "SYN-CHIP",
+    "image": "images/SYN-CHIP.png"
+  }
+]

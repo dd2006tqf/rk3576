@@ -502,3 +502,12 @@ Read-Station.exe --host 192.168.1.202 --port 1502 --unit 1 --once
 去掉 `--once` 可持续读取。客户端使用功能码 `04`，一次读完从 0 开始的 40 个输入寄存器。像素台架协议版本为 3。寄存器 2 保存最近一次提交的结果，寄存器 3 的第 4 位（掩码 `0x10`）表示该结果对当前工件是否有效。取件后即使最近结果仍为 OK，有效位也会清零。网关只提供状态查询，无法通过它触发接件或消音。
 
 </details>
+
+## 🧪 离线评测与自检（evaluation/）
+
+[evaluation/](evaluation/README.md) 是 PIXEL-2 的单帧评测工作区：固定规则包不动，填入人工标注的 1280×720 主图后，一键产出判定矩阵、误报/漏检/REVIEW、通道命中、重复一致率和通道裕度表。
+
+- 评测流程与读数注意：[evaluation/README.md](evaluation/README.md)
+- 合成夹具自检报告：[evaluation/reports/fixture-smoke.md](evaluation/reports/fixture-smoke.md)（用规则包模板合成，仅验证流程，不代表真实精度）
+- 脚本单测：`cd evaluation && python3 -m unittest discover -s tests -v`
+- 构建提示：Ubuntu 22.04 自带 nlohmann/json 3.10.5 会在 `vision.cpp:315` 报 `std::optional<Json>` 二义；本机在 `~/.local/include/nlohmann/json.hpp` 放了 3.11.3，配置时加 `-DIV_JSON_INCLUDE_DIR=$HOME/.local/include`。

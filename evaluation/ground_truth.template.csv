@@ -1,0 +1,6 @@
+sample_id,part_id,piece_id,spec,label,note
+S0001,P001-r1,P001,small,OK,良品第1摆 0度
+S0002,P001-r2,P001,small,OK,良品第2摆 60度
+S0003,P002-r1,P002,large,OK,良品第1摆 0度
+S0004,P020-r1,P020,large,through_notch,贯通缺口样件
+S0005,P021-r1,P021,small,scratch,端面划痕
